@@ -1,9 +1,10 @@
 import numpy as np
 import itertools
 
-def distance(cell, gem_position):
+def distance(cell, gem_position): # gem_posn is a tuple
     """Calculate Euclidean distance between the current cell and the gem position."""
-    pass # TO DO
+    # maybe add noise
+    return np.sqrt(np.square(cell[0] - gem_position[0]) + np.square(cell[1] - gem_position[1]))
 
 class BayesianNetwork:
     def __init__(self, grid_size, n_gems):
@@ -13,6 +14,7 @@ class BayesianNetwork:
     
     def likelihood(self, current_cell, distances, gem_positions):
         """Compute likelihood of observing given distances, given gem positions."""
+        # P(distance | gem_positions)
         pass # TO DO
     
     def infer(self, cell, distances):
